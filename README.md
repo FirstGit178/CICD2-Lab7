@@ -1,4 +1,6 @@
-**************Note Lab section 10 questions are at the bottom*********************
+**Lab8 screenshots in docs/screenshots folder**
+
+**************Note Lab7 section 10 questions are at the bottom*********************
 #CICD2-Lab7 RabbitMQ and FastAPI Lab
 A FastAPI application publishes orders to a durable RabbitMQ queue. A separate worker takes each order and prints its details, including the delivery method.
 
@@ -78,4 +80,9 @@ Consumers showed 2 because two workers were running. Unacknowledged could reach 
 Q8. What happened when one worker stopped before acknowledging an order? Why can the same message be delivered twice? 
 If a worker stops before finishing an order, RabbitMQ can give that order to another worker. The order might be processed twice. if a worker stops before acknowledging it.
 Q9. In your own words, what does an event loop do while an async function is awaiting a network operation? 
-While one task waits for a reply from the network, the event loop lets other tasks run. When the reply arrives, it lets the waiting task continue.
+While one task waits for a reply from the network, the event loop lets other tasks run. When the reply arrives, it lets the waiting task continue. 
+
+Lab8 evidence 
+![Fanout exchange bindings](docs/screenshots/fanout-bindings.png)
+
+![Topic exchange bindings](docs/screenshots/topic-bindings.png)
